@@ -17,7 +17,7 @@ export default function Layout() {
     { name: 'F&B', path: '/menu', icon: Coffee, show: isAdmin, showOnMobile: false },
     { name: 'Staff', path: '/staff', icon: Users, show: isAdmin, showOnMobile: false },
     { name: 'Pengeluaran', path: '/expenses', icon: Receipt, show: true, showOnMobile: true },
-    { name: 'Laporan', path: '/reports', icon: BarChart3, show: isAdmin, showOnMobile: true },
+    { name: 'Laporan', path: '/reports', icon: BarChart3, show: true, showOnMobile: true },
     { name: 'Pengaturan', path: '/settings', icon: Settings, show: isAdmin, showOnMobile: true },
   ];
 

@@ -60,6 +60,8 @@ export interface RentalSession {
   items: SessionItem[];
   staffId: string;
   staffName: string;
+  checkoutStaffId?: string;
+  checkoutStaffName?: string;
   status: SessionStatus;
   cancelReason?: string;
   totalCost?: number;

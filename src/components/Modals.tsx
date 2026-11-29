@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { doc, updateDoc, collection, addDoc, setDoc } from 'firebase/firestore';
 import { db } from '../lib/firebase';
+import { logFirestoreError, OperationType } from '../lib/firestoreError';
+import { useAuth } from '../contexts/AuthContext';
 import { RentalSession, MenuItem, SessionItem, Settings } from '../types';
 import { X, Plus, Minus, ShoppingCart, Check } from 'lucide-react';
 import { format } from 'date-fns';
@@ -187,6 +189,7 @@ export function CheckoutModal({
   settings: Settings, 
   onClose: () => void 
 }) {
+  const { profile } = useAuth();
   const [paymentMethod, setPaymentMethod] = useState<'Tunai' | 'QRIS' | 'Split'>('Tunai');
   const [splitTunai, setSplitTunai] = useState<number | ''>('');
   const [splitQris, setSplitQris] = useState<number | ''>('');
@@ -258,14 +261,16 @@ export function CheckoutModal({
 
     setProcessing(true);
     try {
-      // 1. Update session to completed
-      const updateData: any = {
+      // 1. Update session to completed with checkout handler info
+      const updateData: Record<string, any> = {
         status: 'Completed',
         endTime,
         durationMins,
         rentalCost,
         totalCost: activeTotal,
-        paymentMethod
+        paymentMethod,
+        checkoutStaffId: profile?.id || session.staffId,
+        checkoutStaffName: profile?.name || session.staffName,
       };
       
       if (paymentMethod === 'Split') {
@@ -282,7 +287,7 @@ export function CheckoutModal({
       
       onClose();
     } catch (error) {
-      console.error("Error during checkout", error);
+      logFirestoreError(error, OperationType.UPDATE, `sessions/${session.id}`);
       setErrorMsg("Checkout gagal");
       setProcessing(false);
     }

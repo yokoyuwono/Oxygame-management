@@ -37,7 +37,7 @@ function AppRoutes() {
         <Route path="menu" element={<ProtectedRoute requireAdmin><Menu /></ProtectedRoute>} />
         <Route path="staff" element={<ProtectedRoute requireAdmin><Staff /></ProtectedRoute>} />
         <Route path="expenses" element={<Expenses />} />
-        <Route path="reports" element={<ProtectedRoute requireAdmin><Reports /></ProtectedRoute>} />
+        <Route path="reports" element={<Reports />} />
         <Route path="settings" element={<ProtectedRoute requireAdmin><SettingsPage /></ProtectedRoute>} />
       </Route>
     </Routes>
